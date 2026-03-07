@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<head>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 60px);
+            grid-template-rows: repeat(5, 60px);
+            border: 0.3px solid black;
+            width: fit-content;
+            margin: 50px auto;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Times New Roman', Times, serif, sans-serif;
+            font-weight: bold;
+            border: 0.5px solid black;
+        }
+
+        .a { grid-area: 1 / 1 / 2 / 5; background-color: blue; }
+        .d { grid-area: 1 / 5 / 5 / 6; background-color: yellow; }
+        .h { grid-area: 5 / 2 / 6 / 6; background-color: blue; }
+        .g { grid-area: 2 / 1 / 6 / 2; background-color: yellow; }
+
+        .b { grid-area: 2 / 2 / 3 / 4; background-color: red; }
+        .c { grid-area: 2 / 4 / 4 / 5; background-color: #00ff00; }
+        .e { grid-area: 4 / 3 / 5 / 5; background-color: red; }
+        .f { grid-area: 3 / 2 / 5 / 3; background-color: #00ff00; }
+
+        .x { grid-area: 3 / 3 / 4 / 4; background-color: black; color: white; }
+    </style>
+
+    <div class="grid-container">
+        <div class="box a">A</div>
+        <div class="box b">B</div>
+        <div class="box c">C</div>
+        <div class="box d">D</div>
+        <div class="box e">E</div>
+        <div class="box f">F</div>
+        <div class="box g">G</div>
+        <div class="box h">H</div>
+        <div class="box x">X</div>
+    </div>
+</head>
