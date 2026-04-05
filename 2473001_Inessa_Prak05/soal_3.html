@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body { background: white; margin: 10px; }
+    #wrapper { 
+      width: 620px;  
+    }
+
+    #header {
+      background: #AA0000;
+      height: 40px;
+      width: 615px;
+    }
+
+    #left {
+      float: left;
+      background: blue;
+      width: 120px;
+      height: 300px;
+    }
+
+    #right-section {
+      float: left;
+      width: 495px;
+    }
+
+    #content-green {
+      background: rgb(0, 104, 17);
+      width: 100%;
+      min-height: 300px;
+      border: 1px solid #ccc;
+      padding: 5px;
+      font-size: 12px;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    #right-top {
+      background: yellow;
+      width: 150px;
+      height: 130px;
+      float: right;
+      margin-left: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .clearfix { 
+      clear: both; 
+    }
+  </style>
+</head>
+
+<body>
+  <div id="wrapper">
+    <div id="header"></div>
+    
+    <div id="left"></div>
+    
+    <div id="right-section">
+      <div id="content-green">
+        <div id="right-top"></div>
+        content content content content content<br>
+        content content content content content content<br>
+        content content content content content content<br>
+        content content content content content content<br>
+        content content content content content<br>
+        content content content content content content<br>
+        content content content content content content<br>
+        content content content content content content<br>
+        content content content content content
+      </div>
+    </div>
+    
+    <div class="clearfix"></div>
+  </div>
+</body>
+
+</html>

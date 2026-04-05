@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body { background: white; margin: 20px; font-family: Arial; }
+
+    ul#nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul#nav > li {
+      float: left;
+      position: relative;
+      margin-right: 3px;
+    }
+
+    ul#nav > li > a {
+      display: block;
+      padding: 8px 16px;
+      text-decoration: none;
+      color: black;
+      border-style: dotted;
+      border-color: grey;
+      border-width: 2px;
+    }
+
+    ul#nav > li > a:hover {
+      background: black;
+      color: white;
+    }
+
+    ul#nav li ul.submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      z-index: 100;
+    }
+
+    ul#nav li ul.submenu li {
+      margin-bottom: 3px;
+    }
+
+    ul#nav li ul.submenu li a {
+      display: block;
+      padding: 6px 16px;
+      text-decoration: none;
+      color: black;
+      border-style: dotted;
+      border-color: grey;
+      border-width: 2px;
+      background: white;
+      white-space: nowrap;
+    }
+
+    ul#nav li ul.submenu li a:hover {
+      background: black;
+      color: white;
+    }
+
+    ul#nav li:hover ul.submenu {
+      display: block;
+    }
+    
+    .clearfix { clear: both; }
+  </style>
+</head>
+
+<body>
+  <ul id="nav">
+    <li><a href="#">Home</a></li>
+    <li>
+      <a href="#">News</a>
+      <ul class="submenu">
+        <li><a href="#">Sports</a></li>
+        <li><a href="#">Music</a></li>
+        <li><a href="#">Movie</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</body>
+
+</html>
