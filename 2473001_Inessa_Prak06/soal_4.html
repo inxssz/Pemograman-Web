@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+  <style>
+    body {font-family: Arial, sans-serif; padding: 20px;}
+    .box {border: 1px solid #000000; display: inline-block; padding: 16px; vertical-align: top;}
+    table {border-spacing: 6px;}
+    td {padding: 4px;}
+    label {font-weight: bold; color: blue;}
+    button {color: blue;}
+    input[type="text"] {width: 160px;}
+    select {width: 140px;}
+    button {margin: 2px;}
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <table>
+      <tr>
+        <td><label>Input :</label></td>
+        <td><input type="text" id="input1"></td>
+      </tr>
+
+      <tr>
+        <td><label>Output :</label></td>
+        <td><input type="text" id="output1" readonly></td>
+      </tr>
+      
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <select id="mode1">
+            <option value="dec-bin">decimal-biner</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <button onclick="proses1()">PROSES</button>
+          <button onclick="reset1()">RESET</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <table>
+      <tr>
+        <td><label>Input :</label></td>
+        <td><input type="text" id="input2"></td>
+      </tr>
+
+      <tr>
+        <td><label>Output :</label></td>
+        <td><input type="text" id="output2" readonly></td>
+      </tr>
+      
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <select id="mode2">
+            <option value="bin-dec">biner-decimal</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <button onclick="proses2()">PROSES</button>
+          <button onclick="reset2()">RESET</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    function decToBin(n) {
+      if (n === 0) return "00000000";
+      var result = "";
+      var num = n;
+      while (num > 0) {
+        result = (num % 2) + result;
+        num = Math.floor(num / 2);
+      }
+      while (result.length < 8) {
+        result = "0" + result;
+      }
+      return result;
+    }
+
+    function binToDec(s) {
+      var result = 0;
+      for (var i = 0; i < s.length; i++) {
+        result = result * 2 + parseInt(s[i]);
+      }
+      return result;
+    }
+
+    function proses1() {
+      var val = document.getElementById("input1").value;
+      if (isNaN(val) || val === "") {
+        alert("Input harus berupa angka.");
+        return;
+      }
+      var n = parseInt(val);
+      if (n < 0 || n > 255) {
+        alert("Input harus antara 0 sampai 255.");
+        return;
+      }
+      document.getElementById("output1").value = decToBin(n);
+    }
+
+    function reset1() {
+      document.getElementById("input1").value = "";
+      document.getElementById("output1").value = "";
+    }
+
+    function proses2() {
+      var val = document.getElementById("input2").value;
+      if (val.length !== 8) {
+        alert("Input harus 8 digit.");
+        return;
+      }
+      for (var i = 0; i < val.length; i++) {
+        if (val[i] !== "0" && val[i] !== "1") {
+          alert("Input hanya boleh berisi angka 0 atau 1.");
+          return;
+        }
+      }
+      document.getElementById("output2").value = binToDec(val);
+    }
+
+    function reset2() {
+      document.getElementById("input2").value = "";
+      document.getElementById("output2").value = "";
+    }
+  </script>
+</body>
+</html>

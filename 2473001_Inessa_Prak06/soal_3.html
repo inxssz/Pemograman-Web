@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+  <style>
+    body {font-family:'Times New Roman', Times, serif;}
+    #canvas-area {margin-top: 10px; border: 1px}
+  </style>
+</head>
+
+<body>
+  <div>
+    <label>Tinggi Piramida: </label>
+    <input type="text" id="tinggi" value="  ">
+    <br><br>
+    <button onclick="proses()">proses</button>
+  </div>
+  <br>
+  <canvas id="canvas-area" width="800" height="600"></canvas>
+
+  <script>
+    function proses() {
+      var t = parseInt(document.getElementById("tinggi").value);
+      if (isNaN(t) || t <= 0) {
+        alert("Masukkan angka tinggi yang valid.");
+        return;
+      }
+
+      var canvas = document.getElementById("canvas-area");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, 800, 600);
+
+      var canvasW = 800;
+      var canvasH = 600;
+      var cellW = Math.floor(canvasW / (2 * t));
+      var cellH = Math.floor(canvasH / (t + 1));
+
+      for (var row = 1; row <= t; row++) {
+        var cols = 2 * row - 1;
+        var startX = (canvasW - cols * cellW) / 2;
+        var startY = (row - 1) * cellH;
+
+        for (var col = 0; col < cols; col++) {
+          var x = startX + col * cellW;
+          var y = startY;
+          ctx.fillStyle = "#FFA500";
+          ctx.fillRect(x, y, cellW - 1, cellH - 1);
+          ctx.strokeStyle = "#fff";
+          ctx.strokeRect(x, y, cellW - 1, cellH - 1);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

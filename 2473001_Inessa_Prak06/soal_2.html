@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>2473001-Inessa</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            justify-content: center; 
+        }
+        
+        td {
+            border: 1px solid #333; 
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="tableContainer"></div>
+
+    <script>
+        (function() {
+            function getValidNumber() {
+                while (true) {
+                    let input = prompt("A number?:");
+                    
+                    if (input === null || input.trim() === "") {
+                        alert(" ");
+                        continue;
+                    }
+                    
+                    let number = Number(input.trim());
+                    if (isNaN(number) || !Number.isInteger(number) || number <= 0) {
+                        alert("Harus bilangan bulat lebih dari 0! Contoh: 5, 8");
+                        continue;
+                    }
+                    return number;
+                }
+            }
+
+            function buildTable(n) {
+                let html = `<table>`;
+                
+                for (let i = 1; i <= n; i++) {
+                    let hasil = i * n;
+                    html += `<tr>
+                                <td>${i}</td>
+                                <td>x</td>
+                                <td>${n}</td>
+                                <td>=</td>
+                                <td>${hasil}</td>
+                             </tr>`;
+                }
+                
+                html += `</table>`;
+                return html;
+            }
+
+            let angkaUser = getValidNumber();
+            document.getElementById("tableContainer").innerHTML = buildTable(angkaUser);
+        })();
+    </script>
+</body>
+</html>

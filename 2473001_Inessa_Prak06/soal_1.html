@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+
+  <style>
+    body {font-family: 'Times New Roman', Times, serif;}
+    table {border-collapse: collapse;}
+    td {border: 2px solid #000; padding: 8px 14px; font-size: 18px; min-width: 40px;}
+    input[type="text"] {width: 120px; }
+  </style>
+</head>
+
+<body>
+  <div style="border: 1px solid #000000; display: inline-block; padding: 16px;">
+    <div><label>Angka Pertama :</label> <input type="text" id="no1"></div>
+    <div style="margin-top:6px;"><label>Angka Kedua &nbsp;:</label> <input type="text" id="no2"></div>
+    <div style="margin-top:10px;"><button onclick="hitung()">Count</button></div>
+    
+    <table>
+      <tr>
+        <td id="td1a"></td>
+        <td>+</td>
+        <td id="td1b"></td>
+        <td>=</td>
+        <td id="td1c"></td>
+      </tr>
+      
+      <tr>
+        <td id="td2a"></td>
+        <td>-</td>
+        <td id="td2b"></td>
+        <td>=</td>
+        <td id="td2c"></td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    function hitung() {
+      var x = document.getElementById("no1").value;
+      var y = document.getElementById("no2").value;
+      var n1bukan = isNaN(x) || x === "";
+      var n2bukan = isNaN(y) || y === "";
+
+      if (n1bukan && n2bukan) {
+        alert("harus angka.");
+        return;
+      } else if (n1bukan) {
+        alert("angka pertama bukan angka.");
+        return;
+      } else if (n2bukan) {
+        alert("angka kedua harus angka.");
+        return;
+      }
+
+      var a = parseInt(x);
+      var b = parseInt(y);
+
+      document.getElementById("td1a").innerHTML = a;
+      document.getElementById("td1b").innerHTML = b;
+      document.getElementById("td1c").innerHTML = a + b;
+
+      document.getElementById("td2a").innerHTML = a;
+      document.getElementById("td2b").innerHTML = b;
+      document.getElementById("td2c").innerHTML = a - b;
+    }
+  </script>
+</body>
+</html>
