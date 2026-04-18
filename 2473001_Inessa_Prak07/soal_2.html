@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2473001-Inessa</title>
+    
+    <style>
+        body {font-family: 'Times New Roman', Times, serif; margin: 20px;}
+        table {border-collapse: collapse; width: 420px;}
+        th, td {border: 1px solid #aaa; padding: 6px 10px; text-align: left;}
+        th {background-color: #5c8266;}
+        .c1 {background-color: #B8CCE4;}
+        .c2 {background-color: #FFC8A0;}
+        .c3 {background-color: #CCFFAA;}
+    </style>
+
+    <script>
+        function highlightRow(row) {
+            row.setAttribute("data-orig", row.className);
+            row.className = "c3";
+        }
+        function unhighlightRow(row) {
+            var orig = row.getAttribute("data-orig");
+            row.className = orig ? orig : "";
+        }
+    </script>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th>Position</th>
+            <th>Programming Language</th>
+            <th>Ratings</th>
+        </tr>
+        <tr class="c1" onmouseover="highlightRow(this)" onmouseout="unhighlightRow(this)">
+            <td>1</td><td>C</td><td>18.058%</td>
+        </tr>
+        <tr class="c2" onmouseover="highlightRow(this)" onmouseout="unhighlightRow(this)">
+            <td>2</td><td>Java</td><td>18.051%</td>
+        </tr>
+        <tr class="c1" onmouseover="highlightRow(this)" onmouseout="unhighlightRow(this)">
+            <td>3</td><td>C++</td><td>9.707%</td>
+        </tr>
+        <tr class="c2" onmouseover="highlightRow(this)" onmouseout="unhighlightRow(this)">
+            <td>4</td><td>PHP</td><td>9.662%</td>
+        </tr>
+        <tr class="c1" onmouseover="highlightRow(this)" onmouseout="unhighlightRow(this)">
+            <td>5</td><td>(Visual) Basic</td><td>6.392%</td>
+        </tr>
+    </table>
+</body>
+</html>

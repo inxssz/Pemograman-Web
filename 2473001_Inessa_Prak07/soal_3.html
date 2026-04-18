@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2473001-Inessa</title>
+
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; margin: 20px; }
+        .form-box {
+            display: inline-block;
+            padding: 10px 14px;
+        }
+        table { border-collapse: collapse; }
+        td { padding: 5px 6px; vertical-align: middle; }
+        .label-big { font-size: 18px; font-weight: bold; }
+        input[type="text"] { width: 200px; padding: 3px; }
+        #hasil { width: 200px; padding: 3px; }
+        button { padding: 4px 10px; }
+        select { padding: 3px; }
+    </style>
+
+    <script>
+        var dataArray = [];
+
+        function addData() {
+            var input = document.getElementById("numberInput");
+            var val = input.value.trim();
+            if (val === "") return;
+            var num = Number(val);
+            if (isNaN(num)) {
+                alert("Masukkan angka yang valid!");
+                return;
+            }
+            dataArray.push(num);
+            input.value = "";
+            input.focus();
+        }
+
+        function handleSelect(select) {
+            var op = select.value;
+            var hasilInput = document.getElementById("hasil");
+
+            if (op === "" ) return;
+
+            if (dataArray.length === 0 && op !== "clear") {
+                hasilInput.value = "Array kosong!";
+                select.selectedIndex = 0;
+                return;
+            }
+
+            var result = "";
+            if (op === "display") {
+                result = dataArray.join(", ");
+            } else if (op === "count") {
+                result = dataArray.length;
+            } else if (op === "sum") {
+                var sum = 0;
+                for (var i = 0; i < dataArray.length; i++) sum += dataArray[i];
+                result = sum;
+            } else if (op === "average") {
+                var s = 0;
+                for (var i = 0; i < dataArray.length; i++) s += dataArray[i];
+                result = (s / dataArray.length).toFixed(4);
+            } else if (op === "max") {
+                result = Math.max.apply(null, dataArray);
+            } else if (op === "min") {
+                result = Math.min.apply(null, dataArray);
+            } else if (op === "odd") {
+                var odds = [];
+                for (var i = 0; i < dataArray.length; i++) {
+                    if (dataArray[i] % 2 !== 0) odds.push(dataArray[i]);
+                }
+                result = odds.length ? odds.join(", ") : "(tidak ada)";
+            } else if (op === "even") {
+                var evens = [];
+                for (var i = 0; i < dataArray.length; i++) {
+                    if (dataArray[i] % 2 === 0) evens.push(dataArray[i]);
+                }
+                result = evens.length ? evens.join(", ") : "(tidak ada)";
+            } else if (op === "clear") {
+                dataArray = [];
+                result = "Array telah dihapus.";
+            }
+
+            hasilInput.value = result;
+            select.selectedIndex = 0;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="form-box">
+        <table>
+            <tr>
+                <td>Data</td>
+                <td><input type="text" id="numberInput"></td>
+            </tr>
+            <tr>
+                <td>
+                    <button onclick="addData()">Add</button>
+                </td>
+                <td>
+                    <select onchange="handleSelect(this)">
+                        <option value="">Pilih Operasi</option>
+                        <option value="display">Display</option>
+                        <option value="count">Count</option>
+                        <option value="sum">Sum</option>
+                        <option value="average">Average</option>
+                        <option value="max">Max</option>
+                        <option value="min">Min</option>
+                        <option value="odd">Ganjil</option>
+                        <option value="even">Genap</option>
+                        <option value="clear">Hapus</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Hasil</td>
+                <td><input type="text" id="hasil" readonly></td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
