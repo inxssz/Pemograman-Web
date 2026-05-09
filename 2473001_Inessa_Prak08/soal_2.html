@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+
+    #container {
+      border: 1px solid #aaa;
+      padding: 8px;
+      width: 320px;
+    }
+
+    #top {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    #nameInput {
+      flex: 1;
+      padding: 4px 6px;
+      border: 1px solid #aaa;
+      font-size: 14px;
+    }
+
+    #top button {
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .name-item {
+      padding: 2px 4px;
+      font-size: 14px;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div id="container">
+  <div id="top">
+    <input type="text" id="nameInput" />
+    <button id="btnAdd">Add</button>
+    <button id="btnSearch">Search</button>
+  </div>
+  <div id="nameList">
+    <div class="name-item">John Resig</div>
+    <div class="name-item">George Martin</div>
+    <div class="name-item">Malcom John Sinclair</div>
+    <div class="name-item">J. Ohn</div>
+  </div>
+</div>
+
+<script>
+$(document).ready(function(){
+  $("#btnAdd").click(function(){
+    var name = $("#nameInput").val();
+    if(name.trim() !== ""){
+      $("<div class='name-item'>" + name + "</div>").appendTo("#nameList");
+      $("#nameInput").val("");
+    }
+  });
+
+  $("#btnSearch").click(function(){
+    var keyword = $("#nameInput").val().toLowerCase();
+    $(".name-item").css("text-decoration", "none");
+    
+    if(keyword.trim() !== ""){
+      $(".name-item").filter(function(){
+        return $(this).text().toLowerCase().includes(keyword);
+      }).css("text-decoration", "underline");
+    }
+  });
+});
+</script>
+</body>
+</html>

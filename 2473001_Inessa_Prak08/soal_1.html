@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    #menu > ol {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+    }
+
+    li.item {
+      position: relative;
+      width: 130px;
+    }
+
+    li.item > a {
+      display: block;
+      background: deeppink;
+      color: white;
+      text-decoration: none;
+      padding: 3px 8px;
+    }
+
+    li.item > ol {
+      display: none;
+      top: 100%;
+      left: 0;
+      list-style: none;
+      background: white;
+      border: 3px solid deeppink;
+    }
+
+    li.item > ol > li {
+      padding: 2px 6px;
+    }
+
+    li.item > ol > li > a {
+      color: black;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div id="menu">
+  <ol>
+    <li class="item">
+      <a href="#">jQuery</a>
+      <ol>
+        <li><a href="#">Download</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Blog</a></li>
+      </ol>
+    </li>
+    <li class="item">
+      <a href="#">Community</a>
+      <ol>
+        <li><a href="#">Mailing List</a></li>
+        <li><a href="#">Tutorials</a></li>
+        <li><a href="#">Demos</a></li>
+        <li><a href="#">Plugins</a></li>
+      </ol>
+    </li>
+    <li class="item">
+      <a href="#">Development</a>
+      <ol>
+        <li><a href="#">Source Code</a></li>
+        <li><a href="#">Bug Tracking</a></li>
+        <li><a href="#">Recent Changes</a></li>
+      </ol>
+    </li>
+  </ol>
+</div>
+
+<script>
+$(document).ready(function(){
+  $("li.item ol").hide();
+  $("li.item").hover(
+    function(){
+      $(this).find("ol").show();
+    },
+    function(){
+      $(this).find("ol").hide();
+    }
+  );
+});
+</script>
+</body>
+</html>

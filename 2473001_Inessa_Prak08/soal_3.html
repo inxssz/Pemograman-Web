@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+
+    #container {
+      border: 1px solid #aaa;
+      padding: 10px;
+      display: inline-block;
+    }
+
+    #btnChange {
+      display: block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    #boxes {
+      overflow: hidden;
+    }
+
+    .box {
+      width: 40px;
+      height: 40px;
+      margin: 5px;
+      float: left;
+      border: 2px solid blue;
+      background-color: white;
+      cursor: pointer;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div id="container">
+  <button id="btnChange">Change colors</button>
+  <div id="boxes">
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+  </div>
+</div>
+
+<script>
+$(document).ready(function(){
+  $(".box").click(function(){
+    $(this).css("background-color", "red");
+  });
+  $("#btnChange").click(function(){
+    $(".box").each(function(index, domEle){
+      
+      if($(domEle).css("background-color") === "rgb(255, 0, 0)"){
+        return false;
+      }
+      $(domEle).css("background-color", "yellow");
+    });
+  });
+});
+</script>
+</body>
+</html>

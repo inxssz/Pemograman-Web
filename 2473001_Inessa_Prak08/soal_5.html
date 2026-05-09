@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2473001-Inessa</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+
+    #container {
+      border: 1px solid #8e8e8e;
+      padding: 12px 16px;
+      width: 370px;
+    }
+
+    #searchInput {
+      width: 220px;
+      padding: 5px 8px;
+      margin-bottom: 14px;
+      border: 1px solid #aaa;
+      font-size: 14px;
+    }
+
+    .company {
+      padding: 2px 0;
+      font-size: 14px;
+      color: black;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div id="container">
+  <input type="text" id="searchInput"/><br/>
+
+  <div class="company">Sun Microsystem</div>
+  <div class="company">Apache Software Foundation</div>
+  <div class="company">Oracle Coorporation</div>
+  <div class="company">International Bussiness Machines</div>
+  <div class="company">Microsoft Coorporation</div>
+  <div class="company">Apple Inc</div>
+  <div class="company">Sap Ag</div>
+  <div class="company">Accenture</div>
+  <div class="company">Computer Sciences Coorporation</div>
+  <div class="company">Google</div>
+  <div class="company">Softbank</div>
+  <div class="company">Yahoo</div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+  $("#searchInput").on("keyup", function(){
+    var keyword = $(this).val().toLowerCase();
+    $(".company").css("color", "black");
+
+    if(keyword.trim() !== ""){
+
+      $(".company").each(function(){
+        var name = $(this).text().toLowerCase();
+        if(name.indexOf(keyword) !== -1){
+          $(this).css("color", "red");
+        }
+      });
+    }
+  });
+
+});
+</script>
+</body>
+</html>
