@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>2473001-Inessa</title>
+  <script src="jquery.js"></script>
+    <style>
+        body{
+            font-family: 'Times New Roman', Times, serif;
+            margin:20px;
+        }
+        .container{
+            border:1px solid #999;
+            padding:15px;
+            width:350px;
+        }
+        h3{
+            margin-top:0;
+            font-size:20px;
+            color:black;
+        }
+        .radio-group{
+            border:1px solid #999;
+            padding:10px;
+            margin-bottom:15px;
+        }
+        .radio-group label{
+            display:block;
+            margin:3px 0;
+        }
+        button{
+            margin-top:5px;
+            padding:3px 10px;
+        }
+        table{
+            border-collapse:collapse;
+            width:100%;
+            display:none;
+        }
+        th{
+            background-color:#000000;
+            color:white;
+            border:1px solid black;
+            padding:5px;
+            text-align:left;
+        }
+        td{
+            border:1px solid #a8a3a3;
+            padding:5px;
+        }
+        tr.even td{
+            background-color:#f2f2bc;
+        }
+        tr.odd td{
+            background-color:#b9e79a;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h3>
+        Selamat! Berikut adalah Daftar Mahasiswa yang mendapat
+        Nilai A Pemograman Web SI Tahun Ajaran 2023/2024
+    </h3>
+
+    <div class="radio-group">
+        <label>
+            <input type="radio" name="kelas" value="all" checked>
+            All
+        </label>
+
+        <label>
+            <input type="radio" name="kelas" value="A">
+            Kelas A
+        </label>
+
+        <label>
+            <input type="radio" name="kelas" value="B">
+            Kelas B
+        </label>
+
+        <button id="btnSearch">Search</button>
+    </div>
+    
+    <table id="tabelNilai">
+        <thead>
+            <tr>
+                <th>NRP</th>
+                <th>NAMA</th>
+                <th>KELAS</th>
+                <th>NILAI AKHIR</th>
+            </tr>
+        </thead>
+        <tbody id="isiTabel"></tbody>
+    </table>
+</div>
+
+<script>
+    function tampilkanData(data){
+
+        var tbody = $("#isiTabel");
+
+        tbody.empty();
+
+        $.each(data.nilai, function(i, mhs){
+            var row = $("<tr>");
+            if(i % 2 == 0){
+                row.addClass("even");
+            }
+            else{
+                row.addClass("odd");
+            }
+            row.append("<td>" + mhs.nrp + "</td>");
+            row.append("<td>" + mhs.nama + "</td>");
+            row.append("<td>" + mhs.kelas + "</td>");
+            row.append("<td>" + mhs.nilaiakhir + "</td>");
+
+            tbody.append(row);
+        });
+
+        $("#tabelNilai").show();
+    }
+
+    function loadData(file){
+        $.getJSON(file, function(data){
+            tampilkanData(data);
+        });
+    }
+
+    $("#btnSearch").click(function(){
+        var kelas = $(":radio[name='kelas']:checked").val();
+        if(kelas == "all"){
+            loadData("nilai.js");
+        }
+        else if(kelas == "A"){
+            loadData("nilaiA.js");
+        }
+        else{
+            loadData("nilaiB.js");
+        }
+    });
+</script>
+</body>
+</html>

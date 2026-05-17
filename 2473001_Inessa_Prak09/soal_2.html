@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2473001-Inessa</title>
+    <script src="jquery.js"></script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 20px;
+        }
+        .form-container {
+            border: 1px solid #979292;
+            padding: 10px;
+            width: 400px;
+            margin-bottom: 10px;
+        }
+        .form-container input[type="text"] {
+            width: 96%;
+            padding: 3px 5px;
+            margin-bottom: 5px;
+            border: 1px solid #b7b1b1;
+            display: block;
+        }
+        button {
+            padding: 3px 12px;
+            margin-top: 5px;
+        }
+        #hasilDiv {
+            display: none;
+            border: 1px solid #b4afaf;
+            padding: 15px;
+            width: 500px;
+        }
+        #hasilDiv h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+        #hasilDiv h2 a {
+            color: #0000ff;
+            text-decoration: underline;
+        }
+        .item-block {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .item-block a {
+            color: #0000ff;
+            text-decoration: underline;
+        }
+        .item-title {
+            font-weight: bold;
+        }
+        .item-author {
+            font-style: italic;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #3e3e3e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <input type="text" id="txtTitle"     placeholder="Title">
+    <input type="text" id="txtContent"   placeholder="Content">
+    <input type="text" id="txtGenerator" placeholder="Generator">
+    <button id="btnLook">Look</button>
+</div>
+
+<div id="hasilDiv"></div>
+
+<button id="btnLook2" style="display:none; margin-top:10px;">Look</button>
+
+<script>
+    function tampilkanPortal(data) {
+        $("#txtTitle").val(data.title);
+        $("#txtContent").val(data.link);
+        $("#txtGenerator").val(data.generator);
+
+        var html = "";
+        html += "<h2><a href='" + data.link + "' target='_blank'>" + data.title + "</a></h2>";
+
+        $.each(data.items, function(i, item) {
+            html += "<div class='item-block'>";
+            html += "<div class='item-title'><a href='" + item.link + "' target='_blank'>" + item.title + "</a></div>";
+            html += "<div>By : " + item.author + " / <span class='item-author'>" + item.published + "</span></div>";
+            html += "<br/>";
+            html += "<div>" + item.description + "</div>";
+            html += "<br/>";
+            html += "<div>Universitas : <a href='" + item.universitas.m + "' target='_blank'>Click Here</a></div>";
+            html += "<div>Tag(s) : " + item.tags + "</div>";
+            html += "</div>";
+        });
+
+        html += "<div class='footer'>&copy;" + data.generator + "</div>";
+
+        $("#hasilDiv").html(html).show();
+        $("#btnLook2").show();
+    }
+
+    $("#btnLook, #btnLook2").click(function() {
+        $.getJSON("SIJson.js", function(data) {
+            tampilkanPortal(data);
+        });
+    });
+</script>
+</body>
+</html>
