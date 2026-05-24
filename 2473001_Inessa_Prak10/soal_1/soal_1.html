@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2473001/Inessa</title>
+    <style>
+        body{
+            background:#dcdcdc;
+            font-family:"Times New Roman", serif;
+        }
+        .container{
+            width:300px;
+            border:1px solid #444;
+            background:#f3f3f3;
+            margin:80px auto;
+        }
+        .header{
+            background:#000080;
+            color:white;
+            text-align:center;
+            height:70px;
+            line-height:70px;
+            font-size:34pt;
+        }
+        table{
+            margin:10px 5px;
+            width:100%;
+        }
+        td{
+            padding:3px;
+            vertical-align:middle;
+        }
+        .user{
+            width:165px;
+        }
+        .pass{
+            width:120px;
+        }
+        .btn{
+            padding:2px 6px;
+        }
+        hr{
+            border:none;
+            border-top:1px solid #aaa;
+            margin:15px 0 5px 0;
+        }
+        .footer{
+            padding:0 8px 8px 8px;
+            font-size:14pt;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        Login
+    </div>
+
+    <form action="soal_2_proseslogin.php" method="post">
+
+        <table>
+            <tr>
+                <td width="110">Username</td>
+                <td>
+                    <input class="user" type="text" name="username">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Password</td>
+                <td>
+                    <input class="pass" type="password" name="password">
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td>
+                    <input class="btn" type="submit" value="login">
+                </td>
+            </tr>
+        </table>
+
+    </form>
+
+    <hr>
+
+    <div class="footer">
+        @UKM2014<br>
+        Name-NRP&copy;
+    </div>
+</div>
+</body>
+</html>
